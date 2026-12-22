@@ -1,0 +1,6 @@
+{
+  "name": "FlowUp",
+  "description": "FlowUp — Liquid Chrome Glass Task Management System with interactive Kanban drag-and-drop and productivity analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
