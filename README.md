@@ -138,5 +138,4 @@ All task and profile routes require an `Authorization: Bearer <token>` header. T
 ## Author
 
 **Bhumika Rathod**
-Computer Science student, Sanjivani University
-GitHub: [@rathodbhumika01](https://github.com/rathodbhumika01)
+
