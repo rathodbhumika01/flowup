@@ -38,7 +38,7 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
     [showToast]
   );
 
-  // Database se taaza tasks lana
+  // Load the latest tasks from the database
   const reload = useCallback(async () => {
     try {
       setTasks(await taskService.getTasks());
@@ -75,7 +75,7 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
     [showToast, fail]
   );
 
-  // Screen turant badlo, phir database mein save karo
+  // Update the screen immediately, then save to the database
   const change = useCallback(
     async (taskId: string, updates: Partial<TaskInput>, message: string) => {
       setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, ...updates } : t)));

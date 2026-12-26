@@ -18,7 +18,7 @@ export async function request<T>(path: string, method: string, body?: object): P
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new Error('Server se connect nahi ho paya. Kya backend chal raha hai?');
+    throw new Error('Unable to reach the server. Please check that the backend is running and try again.');
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {

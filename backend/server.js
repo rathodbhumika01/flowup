@@ -11,7 +11,7 @@ const PORT = 5000;
 app.use(cors({ origin: 'http://localhost:3000' }));
 app.use(express.json());
 
-// User ka data kaisa hoga
+// User model
 const User = mongoose.model('User', new mongoose.Schema({
   fullName: { type: String, required: true, trim: true },
   email: { type: String, required: true, unique: true, trim: true, lowercase: true },
@@ -20,7 +20,7 @@ const User = mongoose.model('User', new mongoose.Schema({
   roleTitle: { type: String, default: 'Workspace Member' },
 }, { timestamps: true }));
 
-// Task ka data kaisa hoga
+// Task model
 const Task = mongoose.model('Task', new mongoose.Schema({
   userId: { type: String, required: true, index: true },
   title: { type: String, required: true, trim: true },
@@ -46,7 +46,7 @@ const safeTask = (t) => ({
   updatedAt: t.updatedAt,
 });
 
-// Frontend ko sirf safe data bhejna (password hash kabhi nahi)
+// Return only safe user data (never the password hash)
 const safeUser = (u) => ({
   id: String(u._id),
   fullName: u.fullName,
@@ -59,7 +59,7 @@ const safeUser = (u) => ({
 const makeToken = (u) =>
   jwt.sign({ userId: String(u._id) }, process.env.JWT_SECRET, { expiresIn: '1d' });
 
-// Token check karne wala "guard"
+// Middleware that verifies the JWT on protected routes
 const auth = (req, res, next) => {
   try {
     const token = (req.headers.authorization || '').replace('Bearer ', '');
@@ -70,7 +70,7 @@ const auth = (req, res, next) => {
   }
 };
 
-// Error handle karne ka ek hi tareeka
+// Shared error handling for route handlers
 const handle = (fn) => async (req, res) => {
   try {
     await fn(req, res);
@@ -132,7 +132,7 @@ app.put('/api/password', auth, handle(async (req, res) => {
   res.json({ message: 'Password updated' });
 }));
 
-// Tasks: har user ko sirf apne tasks milte hain
+// Tasks: each user can only access their own tasks
 app.get('/api/tasks', auth, handle(async (req, res) => {
   const tasks = await Task.find({ userId: req.userId }).sort({ order: 1 });
   res.json(tasks.map(safeTask));
